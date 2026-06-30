@@ -1,8 +1,88 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Job Matcher</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Matcher</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    padding:10px;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:20px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
 </head>
+
 <body>
-    <h1>Job Matcher
+
+<h1>Job Matcher</h1>
+
+<p>Profil eingeben:</p>
+
+<textarea id="profil">
+Ausbildung:
+Berufserfahrung:
+Skills:
+Standort:
+</textarea>
+
+<br>
+
+<button onclick="analyse()">Passende Jobs suchen</button>
+
+<div class="result" id="result"></div>
+
+<script>
+
+function analyse(){
+
+const text=document.getElementById("profil").value.toLowerCase();
+
+let jobs=[];
+
+if(text.includes("vertrieb") || text.includes("account")){
+    jobs.push("Senior Account Manager");
+    jobs.push("Sales Manager");
+    jobs.push("Business Development Manager");
+}
+
+if(text.includes("recruiting")){
+    jobs.push("Recruiter");
+    jobs.push("Talent Acquisition Manager");
+}
+
+if(text.includes("crm")){
+    jobs.push("CRM Manager");
+}
+
+document.getElementById("result").innerHTML=
+"<h3>Vorschläge</h3><ul>"+jobs.map(j=>"<li>"+j+"</li>").join("")+"</ul>";
+}
+
+</script>
+
+</body>
+</html>
